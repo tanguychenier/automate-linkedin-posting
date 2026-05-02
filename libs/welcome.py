@@ -1,11 +1,22 @@
-import sys
+"""Welcome screen and main menu prompt for the CLI."""
+
+from __future__ import annotations
 
 import termcolor
 
-sys.tracebacklimit = 0
+# Note: we deliberately do NOT set `sys.tracebacklimit = 0` here. Hiding
+# tracebacks makes novice debugging painful when an unhandled exception
+# bubbles up from `requests` or `python-docx`. Errors caught by the code
+# itself are pretty-printed in French; everything else stays loud.
+
+VERSION = "0.0.1"
 
 
-def prompt_questions():
+def prompt_questions() -> int:
+    """Print the menu and return the user's numeric choice (1-3).
+
+    Loops until a valid digit in range is entered.
+    """
     termcolor.cprint("Veuillez entrer le numéro correspondant :", "green")
 
     data_prompt = {
@@ -29,14 +40,15 @@ def prompt_questions():
             termcolor.cprint(f" {len(data_prompt)}", "red")
 
 
-def presentation():
+def presentation() -> None:
+    """Print the start-up banner."""
     border = "*" * 40
     print(termcolor.colored(border, "blue"))
     print(termcolor.colored("www.tansoftware.com", "blue"))
     print(termcolor.colored("automate linkedin posting", "blue"))
-    print(termcolor.colored("version 0.0.1", "blue"))
+    print(termcolor.colored(f"version {VERSION}", "blue"))
     print(termcolor.colored(border, "blue"))
 
 
-def questions():
+def questions() -> int:
     return prompt_questions()
